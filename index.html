@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try po ulit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(180deg, 
+                #001a33 0%, 
+                #003366 20%, 
+                #004080 40%, 
+                #0059b3 60%, 
+                #0073e6 80%, 
+                #1a8cff 100%);
+            position: relative;
+        }
+
+        /* Aquarium glass effect */
+        .aquarium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(0,100,150,0.3) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Sandy bottom */
+        .sand {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, 
+                #d4a574 0%, 
+                #c4956a 30%, 
+                #b38560 60%, 
+                #a37550 100%);
+            border-radius: 100% 100% 0 0;
+        }
+
+        .sand::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, #e8c49a 0%, transparent 8%),
+                radial-gradient(circle at 30% 40%, #f0d4aa 0%, transparent 5%),
+                radial-gradient(circle at 50% 15%, #d4a574 0%, transparent 10%),
+                radial-gradient(circle at 70% 35%, #e8c49a 0%, transparent 6%),
+                radial-gradient(circle at 90% 25%, #f0d4aa 0%, transparent 7%);
+        }
+
+        /* Seaweed */
+        .seaweed {
+            position: fixed;
+            bottom: 40px;
+            width: 20px;
+            background: linear-gradient(90deg, #228B22, #32CD32, #228B22);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .seaweed::before,
+        .seaweed::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            background: linear-gradient(90deg, #228B22, #32CD32, #228B22);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .seaweed::before {
+            height: 60%;
+            bottom: 20%;
+            left: -10px;
+            transform: rotate(-20deg);
+        }
+
+        .seaweed::after {
+            height: 50%;
+            bottom: 30%;
+            right: -10px;
+            transform: rotate(15deg);
+        }
+
+        .seaweed-1 { left: 5%; height: 120px; animation-delay: 0s; }
+        .seaweed-2 { left: 12%; height: 90px; animation-delay: 0.5s; }
+        .seaweed-3 { left: 85%; height: 110px; animation-delay: 1s; }
+        .seaweed-4 { left: 92%; height: 80px; animation-delay: 1.5s; }
+        .seaweed-5 { left: 25%; height: 70px; animation-delay: 0.3s; }
+        .seaweed-6 { left: 75%; height: 95px; animation-delay: 0.8s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Bubbles */
+        .bubble {
+            position: fixed;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(255,255,255,0.8) 0%, 
+                rgba(255,255,255,0.4) 30%, 
+                rgba(173,216,230,0.3) 60%, 
+                transparent 100%);
+            border-radius: 50%;
+            animation: rise linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(20px) scale(1.1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(-10px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* Fish styles */
+        .fish {
+            position: fixed;
+            animation: swim linear infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .fish-body {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .fish-main {
+            width: 60px;
+            height: 35px;
+            border-radius: 50% 40% 40% 50%;
+            position: relative;
+        }
+
+        .fish-eye {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            top: 8px;
+            left: 40px;
+        }
+
+        .fish-eye::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #000;
+            border-radius: 50%;
+            top: 2px;
+            left: 3px;
+        }
+
+        .fish-tail {
+            width: 0;
+            height: 0;
+            border-top: 18px solid transparent;
+            border-bottom: 18px solid transparent;
+            position: absolute;
+            left: -15px;
+            top: 0;
+        }
+
+        .fish-fin {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            border-radius: 50% 50% 50% 0;
+            top: -10px;
+            left: 20px;
+            transform: rotate(-30deg);
+        }
+
+        /* Fish colors */
+        .fish-orange .fish-main { background: linear-gradient(180deg, #FF6B35, #FF8C42, #FF6B35); }
+        .fish-orange .fish-tail { border-right: 20px solid #FF6B35; }
+        .fish-orange .fish-fin { background: #FF8C42; }
+
+        .fish-blue .fish-main { background: linear-gradient(180deg, #4169E1, #6495ED, #4169E1); }
+        .fish-blue .fish-tail { border-right: 20px solid #4169E1; }
+        .fish-blue .fish-fin { background: #6495ED; }
+
+        .fish-pink .fish-main { background: linear-gradient(180deg, #FF69B4, #FFB6C1, #FF69B4); }
+        .fish-pink .fish-tail { border-right: 20px solid #FF69B4; }
+        .fish-pink .fish-fin { background: #FFB6C1; }
+
+        .fish-yellow .fish-main { background: linear-gradient(180deg, #FFD700, #FFEC8B, #FFD700); }
+        .fish-yellow .fish-tail { border-right: 20px solid #FFD700; }
+        .fish-yellow .fish-fin { background: #FFEC8B; }
+
+        .fish-purple .fish-main { background: linear-gradient(180deg, #9370DB, #BA55D3, #9370DB); }
+        .fish-purple .fish-tail { border-right: 20px solid #9370DB; }
+        .fish-purple .fish-fin { background: #BA55D3; }
+
+        .fish-teal .fish-main { background: linear-gradient(180deg, #20B2AA, #48D1CC, #20B2AA); }
+        .fish-teal .fish-tail { border-right: 20px solid #20B2AA; }
+        .fish-teal .fish-fin { background: #48D1CC; }
+
+        @keyframes swim {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        @keyframes swimReverse {
+            0% { transform: translateX(calc(100vw + 100px)) scaleX(-1); }
+            100% { transform: translateX(-100px) scaleX(-1); }
+        }
+
+        /* Coral decorations */
+        .coral {
+            position: fixed;
+            bottom: 50px;
+            z-index: 2;
+        }
+
+        .coral-1 {
+            left: 8%;
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(180deg, #FF6B6B, #FF4757);
+            border-radius: 30px 30px 10px 10px;
+            clip-path: polygon(20% 100%, 0% 60%, 15% 40%, 5% 20%, 25% 0%, 45% 15%, 55% 0%, 75% 15%, 95% 0%, 85% 25%, 100% 50%, 80% 100%);
+        }
+
+        .coral-2 {
+            right: 10%;
+            width: 60px;
+            height: 70px;
+            background: linear-gradient(180deg, #FF8ED4, #FF69B4);
+            border-radius: 50% 50% 30% 30%;
+            clip-path: polygon(15% 100%, 0% 50%, 20% 30%, 10% 10%, 30% 0%, 50% 20%, 70% 0%, 90% 10%, 80% 30%, 100% 50%, 85% 100%);
+        }
+
+        .coral-3 {
+            left: 20%;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(180deg, #FFA07A, #FF7F50);
+            border-radius: 20px 20px 5px 5px;
+        }
+
+        /* Shells */
+        .shell {
+            position: fixed;
+            bottom: 55px;
+            width: 30px;
+            height: 25px;
+            background: linear-gradient(135deg, #FFE4C4, #DEB887, #D2691E);
+            border-radius: 50% 50% 0 0;
+            z-index: 3;
+        }
+
+        .shell::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 3px,
+                rgba(139,69,19,0.3) 3px,
+                rgba(139,69,19,0.3) 4px
+            );
+            border-radius: 50% 50% 0 0;
+        }
+
+        .shell-1 { left: 40%; transform: rotate(-10deg); }
+        .shell-2 { left: 60%; transform: rotate(15deg); }
+        .shell-3 { left: 80%; transform: rotate(-5deg); }
+
+        /* Light rays */
+        .light-rays {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(170deg, rgba(255,255,255,0.1) 0%, transparent 30%),
+                linear-gradient(175deg, rgba(255,255,255,0.08) 0%, transparent 25%),
+                linear-gradient(165deg, rgba(255,255,255,0.06) 0%, transparent 35%);
+            pointer-events: none;
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Main content */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 60px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                inset 0 0 80px rgba(255, 255, 255, 0.1);
+            max-width: 550px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hearts-decoration {
+            font-size: 40px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 
+                2px 2px 4px rgba(0,0,0,0.3),
+                0 0 30px rgba(255,182,193,0.5);
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 40px;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E, #FF6B6B);
+            color: white;
+            box-shadow: 
+                0 8px 25px rgba(255, 107, 107, 0.5),
+                0 0 40px rgba(255, 107, 107, 0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5), 0 0 40px rgba(255, 107, 107, 0.3); }
+            50% { box-shadow: 0 8px 35px rgba(255, 107, 107, 0.8), 0 0 60px rgba(255, 107, 107, 0.5); }
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #FF8E8E, #FFB3B3, #FF8E8E);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #a0a0a0, #c0c0c0, #a0a0a0);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-no.escaping {
+            position: fixed;
+        }
+
+        .btn-no:hover {
+            background: linear-gradient(135deg, #b0b0b0, #d0d0d0, #b0b0b0);
+        }
+
+        /* Fish swimming in heart pattern */
+        .love-fish {
+            position: fixed;
+            font-size: 30px;
+            animation: heartPath 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes heartPath {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(50px, -80px); }
+            50% { transform: translate(0, -120px); }
+            75% { transform: translate(-50px, -80px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Success message */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 50, 100, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            flex-direction: column;
+        }
+
+        .success-overlay.show {
+            display: flex;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-content {
+            text-align: center;
+            animation: scaleIn 0.5s ease-out 0.3s both;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-content h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #FF6B6B;
+            text-shadow: 0 0 30px rgba(255,107,107,0.5);
+            margin-bottom: 30px;
+        }
+
+        .success-content p {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .success-hearts {
+            font-size: 60px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Starfish decoration */
+        .starfish {
+            position: fixed;
+            bottom: 60px;
+            font-size: 35px;
+            z-index: 3;
+        }
+
+        .starfish-1 { left: 50%; }
+        .starfish-2 { left: 15%; transform: rotate(30deg); }
+
+        /* GIF Fish swimming */
+        .gif-fish {
+            position: fixed;
+            height: 80px;
+            pointer-events: none;
+            z-index: 6;
+            animation: swim linear infinite;
+        }
+
+        .gif-fish.reverse {
+            animation: swimReverse linear infinite;
+            transform: scaleX(-1);
+        }
+
+        .gif-fish-1 { top: 15%; height: 100px; animation-duration: 18s; }
+        .gif-fish-2 { top: 35%; height: 70px; animation-duration: 22s; animation-delay: 5s; }
+        .gif-fish-3 { top: 55%; height: 90px; animation-duration: 15s; animation-delay: 10s; }
+
+        /* Please GIF */
+        .please-gif {
+            width: 150px;
+            margin: 20px auto;
+            border-radius: 15px;
+            display: block;
+        }
+
+        /* Daisy Bouquet */
+        .bouquet {
+            position: relative;
+            margin: 30px auto;
+            animation: bounceIn 1s ease-out, gentleSway 3s ease-in-out infinite 1s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .bouquet-wrapper {
+            position: relative;
+            width: 320px;
+            height: 380px;
+            margin: 0 auto;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+        }
+
+        .daisy {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            animation: daisyPulse 2s ease-in-out infinite;
+        }
+
+        .daisy:nth-child(odd) { animation-delay: 0.5s; }
+        .daisy:nth-child(even) { animation-delay: 1s; }
+
+        @keyframes daisyPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .daisy-center {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle at 40% 40%, #FFE066, #FFD700 40%, #FFA500 80%, #FF8C00);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            box-shadow: 
+                inset 0 0 10px rgba(0,0,0,0.15),
+                0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .daisy-center::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 35px;
+            background: linear-gradient(180deg, #ffffff 0%, #fff9f0 50%, #fff5e6 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform-origin: center bottom;
+            box-shadow: 
+                0 2px 8px rgba(0,0,0,0.1),
+                inset 0 -5px 10px rgba(255,200,150,0.2);
+        }
+
+        .petal::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60%;
+            background: linear-gradient(180deg, rgba(255,220,180,0.3), transparent);
+            border-radius: 2px;
+        }
+
+        .petal:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+        .petal:nth-child(2) { transform: translate(-50%, -100%) rotate(30deg); }
+        .petal:nth-child(3) { transform: translate(-50%, -100%) rotate(60deg); }
+        .petal:nth-child(4) { transform: translate(-50%, -100%) rotate(90deg); }
+        .petal:nth-child(5) { transform: translate(-50%, -100%) rotate(120deg); }
+        .petal:nth-child(6) { transform: translate(-50%, -100%) rotate(150deg); }
+        .petal:nth-child(7) { transform: translate(-50%, -100%) rotate(180deg); }
+        .petal:nth-child(8) { transform: translate(-50%, -100%) rotate(210deg); }
+        .petal:nth-child(9) { transform: translate(-50%, -100%) rotate(240deg); }
+        .petal:nth-child(10) { transform: translate(-50%, -100%) rotate(270deg); }
+        .petal:nth-child(11) { transform: translate(-50%, -100%) rotate(300deg); }
+        .petal:nth-child(12) { transform: translate(-50%, -100%) rotate(330deg); }
+
+        .stem {
+            position: absolute;
+            width: 10px;
+            background: linear-gradient(90deg, #1B7A1B, #228B22, #32CD32, #228B22, #1B7A1B);
+            border-radius: 5px;
+            transform-origin: bottom center;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .leaf {
+            position: absolute;
+            width: 35px;
+            height: 18px;
+            background: linear-gradient(180deg, #3CB371, #32CD32, #228B22);
+            border-radius: 50% 0 50% 50%;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .leaf::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            width: 70%;
+            height: 2px;
+            background: rgba(0,80,0,0.3);
+            border-radius: 2px;
+        }
+
+        .wrapper-paper {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 140px;
+            background: linear-gradient(135deg, #FFD1DC 0%, #FFB6C1 20%, #FF69B4 50%, #FF1493 80%, #C71585 100%);
+            clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+            border-radius: 0 0 25px 25px;
+            box-shadow: 
+                0 15px 40px rgba(0,0,0,0.3),
+                inset 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .wrapper-paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.4), transparent);
+        }
+
+        .wrapper-paper::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .ribbon {
+            position: absolute;
+            bottom: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 30px;
+            background: linear-gradient(180deg, #FF85B3, #FF1493, #C71585);
+            border-radius: 8px;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(199,21,133,0.4);
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            width: 30px;
+            height: 45px;
+            background: linear-gradient(180deg, #FF1493, #C71585, #8B0A50);
+            border-radius: 0 0 50% 50%;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        .ribbon::before { left: 12px; transform: rotate(-20deg); }
+        .ribbon::after { right: 12px; transform: rotate(20deg); }
+
+        /* Success GIF */
+        .success-gif {
+            width: 200px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ========== RESPONSIVE STYLES ========== */
+        
+        /* Tablets and smaller */
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto;
+            }
+
+            .card {
+                padding: 30px 25px;
+                margin: 20px;
+                max-width: 90%;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+                margin-bottom: 25px;
+            }
+
+            .hearts-decoration {
+                font-size: 30px;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+                letter-spacing: 1px;
+            }
+
+            .buttons {
+                gap: 20px;
+            }
+
+            .please-gif {
+                width: 120px;
+            }
+
+            .success-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .success-content p {
+                font-size: 1.3rem;
+                padding: 0 20px;
+            }
+
+            .bouquet-wrapper {
+                width: 250px;
+                height: 320px;
+                transform: scale(0.85);
+            }
+
+            .success-gif {
+                width: 150px;
+            }
+
+            .gif-fish {
+                height: 60px;
+            }
+
+            .gif-fish-1 { height: 70px; }
+            .gif-fish-2 { height: 50px; }
+            .gif-fish-3 { height: 65px; }
+
+            .seaweed { display: none; }
+            .coral { display: none; }
+            .shell { display: none; }
+            .starfish { display: none; }
+        }
+
+        /* Mobile phones */
+        @media (max-width: 480px) {
+            .content {
+                padding: 10px;
+                justify-content: flex-start;
+                padding-top: 30px;
+            }
+
+            .card {
+                padding: 25px 20px;
+                border-radius: 20px;
+                animation: none;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+                margin-bottom: 15px;
+            }
+
+            .question {
+                font-size: 1rem;
+                line-height: 1.5;
+                margin-bottom: 15px;
+            }
+
+            .hearts-decoration {
+                font-size: 25px;
+                margin-bottom: 15px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+
+            .btn-yes {
+                padding: 14px 40px;
+            }
+
+            .buttons {
+                gap: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .please-gif {
+                width: 100px;
+                margin: 15px auto;
+            }
+
+            .success-overlay {
+                padding: 20px;
+                overflow-y: auto;
+            }
+
+            .success-content {
+                padding: 10px;
+            }
+
+            .success-content h2 {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+
+            .success-content p {
+                font-size: 1rem;
+                margin-bottom: 10px;
+                padding: 0 10px;
+            }
+
+            .bouquet {
+                margin: 20px auto;
+            }
+
+            .bouquet-wrapper {
+                width: 200px;
+                height: 280px;
+                transform: scale(0.7);
+            }
+
+            .success-gif {
+                width: 120px;
+            }
+
+            .gif-fish {
+                height: 45px;
+            }
+
+            .gif-fish-1 { height: 55px; top: 8%; }
+            .gif-fish-2 { height: 40px; top: 25%; }
+            .gif-fish-3 { height: 50px; top: 45%; }
+
+            .sand {
+                height: 50px;
+            }
+
+            .fish {
+                transform: scale(0.5) !important;
+            }
+
+            .bubble {
+                display: none;
+            }
+        }
+
+        /* Very small phones */
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .question {
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+
+            .bouquet-wrapper {
+                transform: scale(0.6);
+            }
+
+            .success-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .success-content p {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .content {
+                padding-top: 10px;
+            }
+
+            .card {
+                padding: 20px;
+                max-width: 70%;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+
+            .question {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+
+            .hearts-decoration {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            .please-gif {
+                width: 80px;
+                margin: 10px auto;
+            }
+
+            .bouquet-wrapper {
+                transform: scale(0.5);
+                height: 200px;
+            }
+
+            .success-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="aquarium"></div>
+    <div class="light-rays"></div>
+    
+    <!-- Sand bottom -->
+    <div class="sand"></div>
+    
+    <!-- Seaweed -->
+    <div class="seaweed seaweed-1"></div>
+    <div class="seaweed seaweed-2"></div>
+    <div class="seaweed seaweed-3"></div>
+    <div class="seaweed seaweed-4"></div>
+    <div class="seaweed seaweed-5"></div>
+    <div class="seaweed seaweed-6"></div>
+    
+    <!-- Coral -->
+    <div class="coral coral-1"></div>
+    <div class="coral coral-2"></div>
+    <div class="coral coral-3"></div>
+    
+    <!-- Shells -->
+    <div class="shell shell-1"></div>
+    <div class="shell shell-2"></div>
+    <div class="shell shell-3"></div>
+    
+    <!-- Starfish -->
+    <div class="starfish starfish-1">⭐</div>
+    <div class="starfish starfish-2">🌟</div>
+    
+    <!-- Bubbles container -->
+    <div id="bubbles"></div>
+    
+    <!-- Fish container -->
+    <div id="fish-container"></div>
+    
+    <!-- GIF Fish -->
+    <img src="fish.gif" class="gif-fish gif-fish-1" alt="fish">
+    <img src="fish%20(1).gif" class="gif-fish gif-fish-2 reverse" alt="fish">
+    <img src="le-poisson-steve-steve.gif" class="gif-fish gif-fish-3" alt="fish">
+    
+    <!-- Main content -->
+    <div class="content">
+        <div class="card">
+            <div class="hearts-decoration">🐠💕🐟💕</div>
+            <h1>My Pretty Pretty Isayq</h1>
+            <p class="question">
+                Will you give me another chance<br>
+                to celebrate Valentine's Day with you? 
+                <br><br>
+             Let's try again po pretty please? 
+            </p>
+            <img src="please.gif" class="please-gif" alt="please">
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="sayYes()">Yes! 💖</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <img src="happy-funny.gif" class="success-gif" alt="happy">
+            <h2>Yay! Happy Myk</h2>
+            <p>You've made me the happiest fish in the ocean! mwehehe 🌊</p>
+            
+            <!-- Daisy Bouquet -->
+            <div class="bouquet">
+                <div class="bouquet-wrapper">
+                    <!-- Stems -->
+                    <div class="stem" style="height: 180px; bottom: 100px; left: 50%; transform: translateX(-50%) rotate(-5deg);"></div>
+                    <div class="stem" style="height: 160px; bottom: 100px; left: 40%; transform: rotate(-20deg);"></div>
+                    <div class="stem" style="height: 160px; bottom: 100px; left: 60%; transform: rotate(20deg);"></div>
+                    <div class="stem" style="height: 140px; bottom: 100px; left: 30%; transform: rotate(-35deg);"></div>
+                    <div class="stem" style="height: 140px; bottom: 100px; left: 70%; transform: rotate(35deg);"></div>
+                    <div class="stem" style="height: 120px; bottom: 100px; left: 25%; transform: rotate(-45deg);"></div>
+                    <div class="stem" style="height: 120px; bottom: 100px; left: 75%; transform: rotate(45deg);"></div>
+                    
+                    <!-- Leaves -->
+                    <div class="leaf" style="bottom: 150px; left: 45%; transform: rotate(-30deg);"></div>
+                    <div class="leaf" style="bottom: 140px; left: 52%; transform: rotate(30deg) scaleX(-1);"></div>
+                    <div class="leaf" style="bottom: 170px; left: 35%; transform: rotate(-45deg);"></div>
+                    <div class="leaf" style="bottom: 160px; left: 60%; transform: rotate(40deg) scaleX(-1);"></div>
+                    
+                    <!-- Center Daisy -->
+                    <div class="daisy" style="top: 30px; left: 50%; transform: translateX(-50%);">
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="daisy-center"></div>
+                    </div>
+                    
+                    <!-- Left Daisies -->
+                    <div class="daisy" style="top: 50px; left: 25%;">
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="daisy-center"></div>
+                    </div>
+                    <div class="daisy" style="top: 80px; left: 10%;">
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="daisy-center"></div>
+                    </div>
+                    
+                    <!-- Right Daisies -->
+                    <div class="daisy" style="top: 50px; right: 25%;">
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="daisy-center"></div>
+                    </div>
+                    <div class="daisy" style="top: 80px; right: 10%;">
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="daisy-center"></div>
+                    </div>
+                    
+                    <!-- More Daisies -->
+                    <div class="daisy" style="top: 60px; left: 38%;">
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="daisy-center"></div>
+                    </div>
+                    <div class="daisy" style="top: 60px; right: 38%;">
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                        <div class="daisy-center"></div>
+                    </div>
+                    
+                    <!-- Wrapper -->
+                    <div class="wrapper-paper"></div>
+                    <div class="ribbon"></div>
+                </div>
+            </div>
+            
+            <p>We can just try again po and forgive each other po. 💕</p>
+                        <p>isaiah 60:22 "when the time is right, i the Lord will make it happen"</p>
+
+            <p style="font-size: 2rem; margin-top: 20px;">This time we will do better na.</p>
+        </div>
+    </div>
+
+    <script>
+        // Create bubbles
+        function createBubbles() {
+            const container = document.getElementById('bubbles');
+            for (let i = 0; i < 30; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 20 + 8;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + '%';
+                bubble.style.bottom = '-50px';
+                bubble.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                bubble.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(bubble);
+            }
+        }
+
+        // Create fish
+        function createFish() {
+            const container = document.getElementById('fish-container');
+            const colors = ['orange', 'blue', 'pink', 'yellow', 'purple', 'teal'];
+            
+            for (let i = 0; i < 8; i++) {
+                const fish = document.createElement('div');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const reverse = Math.random() > 0.5;
+                
+                fish.className = `fish fish-${color}`;
+                fish.innerHTML = `
+                    <div class="fish-body">
+                        <div class="fish-tail"></div>
+                        <div class="fish-main">
+                            <div class="fish-eye"></div>
+                        </div>
+                        <div class="fish-fin"></div>
+                    </div>
+                `;
+                
+                const topPos = Math.random() * 60 + 10;
+                fish.style.top = topPos + '%';
+                fish.style.animationName = reverse ? 'swimReverse' : 'swim';
+                fish.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                fish.style.animationDelay = (Math.random() * 10) + 's';
+                
+                const scale = Math.random() * 0.5 + 0.6;
+                fish.style.transform = `scale(${scale})`;
+                
+                container.appendChild(fish);
+            }
+        }
+
+        // Move the No button
+        const noBtn = document.getElementById('noBtn');
+        let moveCount = 0;
+        
+        function moveButton() {
+            moveCount++;
+            
+            // Add escaping class to make it position fixed
+            noBtn.classList.add('escaping');
+            
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 80;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+            noBtn.style.transition = 'all 0.2s ease-out';
+            
+            // Change button text after a few attempts
+            if (moveCount === 3) {
+                noBtn.textContent = "Can't catch me!";
+            } else if (moveCount === 5) {
+                noBtn.textContent = "Just say YES! 😊";
+            } else if (moveCount === 8) {
+                noBtn.textContent = "Pretty please? 🥺";
+            } else if (moveCount > 10) {
+                noBtn.textContent = "Give up yet? 😜";
+            }
+        }
+
+        // Handle Yes click
+        function sayYes() {
+            document.getElementById('successOverlay').classList.add('show');
+            createConfetti();
+            createMoreFish();
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#FF6B6B', '#FFE66D', '#4ECDC4', '#FF8ED4', '#95E1D3', '#F38181', '#FCE38A'];
+            const shapes = ['❤️', '🐟', '🐠', '💕', '✨', '🌟', '🐡', '💖'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        // Create more fish for celebration
+        function createMoreFish() {
+            const container = document.getElementById('fish-container');
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const fish = document.createElement('div');
+                    fish.className = 'fish fish-pink';
+                    fish.innerHTML = `
+                        <div class="fish-body">
+                            <div class="fish-tail"></div>
+                            <div class="fish-main">
+                                <div class="fish-eye"></div>
+                            </div>
+                            <div class="fish-fin"></div>
+                        </div>
+                    `;
+                    fish.style.top = (Math.random() * 70 + 10) + '%';
+                    fish.style.animationName = 'swim';
+                    fish.style.animationDuration = (Math.random() * 8 + 5) + 's';
+                    fish.style.zIndex = '50';
+                    container.appendChild(fish);
+                }, i * 300);
+            }
+        }
+
+        // Initialize
+        createBubbles();
+        createFish();
+    </script>
+</body>
+</html>
